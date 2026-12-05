@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171715"><title>Orbit — мессенджер</title><link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✦</div><div><b>Orbit</b><small>твой круг общения</small></div></div>
+ <div class="profile-card"><button class="avatar avatar-orbit avatar-button" id="avatarBtn" type="button" title="Изменить аватарку">?</button><input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><div class="profile-text"><b id="myName">Не выполнен вход</b><small id="myStatus">не в сети</small></div><button class="icon-btn" id="settingsBtn" title="Настройки" aria-label="Настройки"><span class="settings-icon">⚙</span></button></div>
+ <div class="section-label">СООБЩЕНИЯ</div>
+ <button class="nav-item active" id="generalBtn"><span>#</span> Общий чат</button>
+ <div class="section-row"><span>ЛИЧНЫЕ ЧАТЫ</span><button class="mini-btn" id="addContactBtn" title="Добавить контакт">＋</button></div>
+ <div id="contactsList" class="contacts-list"><div class="empty-small">Пока нет контактов</div></div>
+ <div class="sidebar-bottom"><div class="online-title">СЕЙЧАС В СЕТИ <span id="onlineCount">0</span></div><div id="onlineList" class="online-list"></div>
+ <div class="sidebar-foot"><span>Orbit Messenger</span><span>v6.0</span><button id="logoutBtn" class="logout-btn">Выйти</button></div></div>
+</aside>
+<section class="chat">
+ <header class="topbar"><div class="chat-heading"><div class="chat-title" id="headerTitle"># Общий чат</div><div class="chat-subtitle" id="chatSubtitle">Войди, чтобы начать общение</div></div><div class="chat-actions"><button class="icon-btn call-btn" id="callBtn" title="Позвонить" aria-label="Позвонить" disabled>☎</button><button class="mobile-settings icon-btn" id="settingsBtnMobile" aria-label="Настройки"><span class="settings-icon">⚙</span></button></div></header>
+ <div id="messages" class="messages"><div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h1>Твой Orbit начинается здесь</h1><p>Общайся с друзьями в личных чатах.</p></div></div>
+ <div id="typing" class="typing"></div>
+ <form id="messageForm" class="composer"><label class="attach-btn" title="Прикрепить файл" aria-label="Прикрепить файл"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12.5 7.8-7.8a3.2 3.2 0 0 1 4.5 4.5l-9.9 9.9a5 5 0 0 1-7.1-7.1l9.2-9.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="file" id="fileInput" hidden accept="image/*,.pdf,.txt,.zip,.docx,.xlsx"></label><textarea id="messageInput" maxlength="2000" rows="1" placeholder="Написать сообщение… (Enter — отправить)" disabled></textarea><button id="sendBtn" class="send-btn" disabled aria-label="Отправить сообщение" title="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 20 4l-5.5 16-3.2-6.7L4 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.3 13.3 8.7-9.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
+ <div class="composer-note">Сообщения доступны только участникам чата · Файлы до 10 МБ</div>
+</section></div>
+
+<div class="modal-backdrop" id="authModal"><div class="modal">
+ <div class="modal-mark">✦</div><h2 id="authTitle">Добро пожаловать в Orbit</h2><p id="authDescription">Создай аккаунт или войди, если он уже есть.</p>
+ <form id="authForm"><label>Имя пользователя<input id="authUsername" minlength="3" maxlength="24" autocomplete="username" required placeholder="Например, Alex"></label>
+ <label>Пароль<input id="authPassword" type="password" minlength="8" maxlength="128" autocomplete="current-password" required placeholder="Не менее 8 символов"></label>
+ <button class="primary-btn" id="authSubmit" type="submit">Войти</button></form>
+ <button class="secondary-btn" id="toggleAuth" type="button">Создать новый аккаунт</button><div class="error" id="authError"></div>
+ <div class="security-note">Пароль хранится в виде криптографического хеша. Личные текстовые сообщения шифруются на устройствах. Общий чат и загружаемые файлы пока не имеют сквозного шифрования.</div>
+</div></div>
+
+<div class="modal-backdrop hidden" id="contactModal"><form class="modal" id="contactForm"><button type="button" class="close-btn" id="closeContact">×</button><div class="modal-mark">＋</div><h2>Добавить друга</h2><p>Введи точное имя пользователя Orbit.</p><label>Имя пользователя<input id="contactUsername" maxlength="24" required placeholder="Например, Alex"></label><button class="primary-btn">Добавить контакт</button><div class="error" id="contactError"></div></form></div>
+
+<div class="modal-backdrop hidden" id="settingsModal"><form class="modal settings-modal" id="settingsForm"><button type="button" class="close-btn" id="closeSettings">×</button><h2>Настройка внешнего вида</h2><p>Сделай Orbit таким, каким тебе нравится.</p>
+<label>Тема<select id="theme"><option value="dark">Тёмная — графитовая</option><option value="light">Светлая — тёплая</option><option value="christmas">Новогодняя 🎄</option><option value="aurora">Северное сияние</option><option value="ocean">Океан</option><option value="lavender">Лаванда</option><option value="rose">Розовая</option></select></label>
+<label>Главный цвет сайта<input id="accent" type="color" value="#d6a65b"></label>
+<label>Размер текста<select id="fontSize"><option value="14">Маленький</option><option value="16">Обычный</option><option value="18">Крупный</option><option value="20">Очень крупный</option></select></label>
+<label>Плотность сообщений<select id="density"><option value="comfortable">Свободная</option><option value="compact">Компактная</option></select></label>
+<label class="check-row"><input type="checkbox" id="rounded" checked> Закруглённые сообщения</label><button class="primary-btn" type="submit">Сохранить оформление</button><button class="secondary-btn" type="button" id="resetSettings">Сбросить настройки</button></form></div>
+<div class="modal-backdrop hidden" id="callModal"><div class="modal"><h2 id="callTitle">Звонок Orbit</h2><p id="callStatus">Подключение…</p><div class="call-controls"><button class="primary-btn" id="acceptCallBtn">Ответить</button><button class="secondary-btn" id="endCallBtn">Завершить звонок</button></div><audio id="remoteAudio" autoplay></audio></div></div>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script></body></html>
