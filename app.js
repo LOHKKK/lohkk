@@ -66,7 +66,7 @@ async function decryptText(text,contact){
  try{const [iv64,data64]=text.slice(7).split(".");const un64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));const key=await chatKey(contact);const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(iv64)},key,un64(data64));return new TextDecoder().decode(plain);}catch{return "🔒 Не удалось расшифровать сообщение на этом устройстве.";}
 }
 async function initialize(user){
- me=user;$("messageInput").disabled=false;$("sendBtn").disabled=false;$("myName").textContent=user.username;setAvatar($("myAvatar"),user);$("myStatus").textContent="в сети";
+ me=user;$("messageInput").disabled=false;$("sendBtn").disabled=false;$("myName").textContent=user.username;setAvatar($("avatarBtn"),user);$("myStatus").textContent="в сети";
  hideAuth();
  try{await ensureIdentity();}catch(err){console.warn("E2EE init:",err);}
  const data=await api("/api/me");contacts=data.contacts;me=data.user;renderContacts();
@@ -84,7 +84,7 @@ function connectSocket(){
  socket.on("connect_error",()=>{$("chatSubtitle").textContent="Проблема соединения. Перезагрузи страницу.";});
  socket.on("new-message",m=>{if(m.chatId===activeChat)addMessage(m);else if(m.from.id!==me.id)notifyMessage(m);});
  socket.on("message-updated",m=>{if(m.chatId===activeChat)replaceMessage(m);});
- socket.on("profile-updated",u=>{if(u.id===me.id){me=u;setAvatar($("myAvatar"),u);}contacts=contacts.map(c=>c.id===u.id?u:c);renderContacts();});
+ socket.on("profile-updated",u=>{if(u.id===me.id){me=u;setAvatar($("avatarBtn"),u);}contacts=contacts.map(c=>c.id===u.id?u:c);renderContacts();});
  socket.on("contacts-updated",async()=>{
   try{
    const data=await api("/api/me");
@@ -189,7 +189,7 @@ $("settingsForm").onsubmit=e=>{e.preventDefault();const s={theme:$("theme").valu
 $("resetSettings").onclick=()=>{localStorage.removeItem("orbit-settings");applySettings({});};
 // Avatar upload (stored on the Orbit server)
 $("avatarBtn").onclick=()=>$("avatarInput").click();
-$("avatarInput").onchange=async()=>{const f=$("avatarInput").files[0];if(!f)return;if(f.size>5*1024*1024){alert("Аватарка должна быть меньше 5 МБ.");return;}try{const fd=new FormData();fd.append("file",f);const up=await api("/api/upload",{method:"POST",body:fd});const out=await api("/api/avatar",{method:"PATCH",body:JSON.stringify({avatar:up.file.url})});me=out.user;setAvatar($("myAvatar"),me);}catch(e){alert(e.message);}};
+$("avatarInput").onchange=async()=>{const f=$("avatarInput").files[0];if(!f)return;if(f.size>5*1024*1024){alert("Аватарка должна быть меньше 5 МБ.");return;}try{const fd=new FormData();fd.append("file",f);const up=await api("/api/upload",{method:"POST",body:fd});const out=await api("/api/avatar",{method:"PATCH",body:JSON.stringify({avatar:up.file.url})});me=out.user;setAvatar($("avatarBtn"),me);}catch(e){alert(e.message);}};
 // One-to-one voice calls. WebRTC media is protected by DTLS-SRTP; signaling passes through the Orbit server.
 const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
 function showCall(title,status,showAccept=false){$("callTitle").textContent=title;$("callStatus").textContent=status;$("acceptCallBtn").classList.toggle("hidden",!showAccept);$("callModal").classList.remove("hidden");}
