@@ -1,43 +1,387 @@
-<!doctype html>
-<html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171715"><title>Orbit — мессенджер</title><link rel="stylesheet" href="style.css">
-</head><body>
-<div class="app">
-<aside class="sidebar">
- <div class="brand"><div class="logo">✦</div><div><b>Orbit</b><small>твой круг общения</small></div></div>
- <div class="profile-card"><button class="avatar avatar-orbit avatar-button" id="avatarBtn" type="button" title="Изменить аватарку">?</button><input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><div class="profile-text"><b id="myName">Не выполнен вход</b><small id="myStatus">не в сети</small></div><button class="icon-btn" id="settingsBtn" title="Настройки" aria-label="Настройки"><span class="settings-icon">⚙</span></button></div>
- <div class="section-label">СООБЩЕНИЯ</div>
- <button class="nav-item active" id="generalBtn"><span>#</span> Общий чат</button>
- <div class="section-row"><span>ЛИЧНЫЕ ЧАТЫ</span><button class="mini-btn" id="addContactBtn" title="Добавить контакт">＋</button></div>
- <div id="contactsList" class="contacts-list"><div class="empty-small">Пока нет контактов</div></div>
- <div class="sidebar-bottom"><div class="online-title">СЕЙЧАС В СЕТИ <span id="onlineCount">0</span></div><div id="onlineList" class="online-list"></div>
- <div class="sidebar-foot"><span>Orbit Messenger</span><span>v6.0</span><button id="logoutBtn" class="logout-btn">Выйти</button></div></div>
-</aside>
-<section class="chat">
- <header class="topbar"><div class="chat-heading"><div class="chat-title" id="headerTitle"># Общий чат</div><div class="chat-subtitle" id="chatSubtitle">Войди, чтобы начать общение</div></div><div class="chat-actions"><button class="icon-btn call-btn" id="callBtn" title="Позвонить" aria-label="Позвонить" disabled>☎</button><button class="mobile-settings icon-btn" id="settingsBtnMobile" aria-label="Настройки"><span class="settings-icon">⚙</span></button></div></header>
- <div id="messages" class="messages"><div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h1>Твой Orbit начинается здесь</h1><p>Общайся с друзьями в личных чатах.</p></div></div>
- <div id="typing" class="typing"></div>
- <form id="messageForm" class="composer"><label class="attach-btn" title="Прикрепить файл" aria-label="Прикрепить файл"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12.5 7.8-7.8a3.2 3.2 0 0 1 4.5 4.5l-9.9 9.9a5 5 0 0 1-7.1-7.1l9.2-9.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="file" id="fileInput" hidden accept="image/*,.pdf,.txt,.zip,.docx,.xlsx"></label><textarea id="messageInput" maxlength="2000" rows="1" placeholder="Написать сообщение… (Enter — отправить)" disabled></textarea><button id="sendBtn" class="send-btn" disabled aria-label="Отправить сообщение" title="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 20 4l-5.5 16-3.2-6.7L4 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.3 13.3 8.7-9.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form>
- <div class="composer-note">Сообщения доступны только участникам чата · Файлы до 10 МБ</div>
-</section></div>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLIGHT PLANNING — Flightdeck</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f4f4f1;--ink:#111;--muted:#777;--line:#d8d8d3;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}.wrap{max-width:1450px;margin:auto;padding:0 5.2vw}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{font:800 16px Manrope;letter-spacing:2px}.logo span{font-weight:400;color:#888}.nav{display:flex;gap:32px}.nav a{font-size:11px;text-decoration:none;color:#666;letter-spacing:1.2px;text-transform:uppercase}.nav a:hover{color:#000}.top-right{font-size:10px;letter-spacing:1.4px;color:#777}.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#777}.hero h1{font:800 clamp(54px,8vw,112px)/.88 Manrope;letter-spacing:-7px;margin:22px 0 24px}.hero h1 span{display:block;font-weight:400;font-style:italic;letter-spacing:-6px}.hero p{font-size:14px;line-height:1.8;color:#666;max-width:450px}.hero-buttons{display:flex;gap:12px;margin-top:27px}.btn{border:1px solid #111;padding:14px 19px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;background:#111;color:#fff;transition:.25s}.btn.light{background:transparent;color:#111}.btn:hover{background:#444;color:#fff;transform:translateY(-2px)}.hero-photo{height:390px;position:relative;overflow:hidden;background:#d6d6d1}.hero-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform 1s,filter .7s}.hero-photo:hover img{transform:scale(1.04);filter:grayscale(.45)}.photo-label{position:absolute;bottom:18px;left:18px;background:#fff;padding:11px 14px;font-size:9px;letter-spacing:2px}.index{position:absolute;right:18px;top:18px;color:#fff;font-size:10px;letter-spacing:2px;text-shadow:0 1px 5px #000}.section{padding:28px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}.section-head h2{font:700 29px Manrope;letter-spacing:-1px;margin:8px 0 0}.section-head p{font-size:11px;color:#777;max-width:260px;line-height:1.6;text-align:right}.fleet{display:grid;grid-template-columns:1fr 1fr;gap:18px}.plane-card{position:relative;height:360px;overflow:hidden;background:#d0d0cc;cursor:pointer;isolation:isolate}.plane-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .85s cubic-bezier(.2,.8,.2,1),filter .6s}.plane-card:hover img{transform:scale(1.07);filter:grayscale(.3)}.plane-card:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0009);z-index:0}.plane-info{position:absolute;z-index:1;bottom:23px;left:25px;color:#fff}.plane-info small{font-size:9px;letter-spacing:2px}.plane-info h3{font:700 30px Manrope;margin:7px 0}.plane-info span{font-size:10px;letter-spacing:1px}.card-arrow{position:absolute;right:24px;bottom:25px;width:40px;height:40px;border:1px solid #ffffff99;border-radius:50%;display:grid;place-items:center;color:white;z-index:2;transition:.3s}.plane-card:hover .card-arrow{background:white;color:black;transform:rotate(45deg)}.planner{background:#111;color:white;padding:38px;margin:0 0 70px}.planner-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:28px}.planner h2{font:700 30px Manrope;margin:6px 0}.planner p{font-size:11px;color:#aaa}.planner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.field label{display:block;color:#999;font-size:9px;letter-spacing:1.5px;margin-bottom:9px}.field input,.field select{width:100%;padding:14px;background:#1e1e1e;border:1px solid #393939;color:#fff;outline:none;font-size:12px}.field input:focus,.field select:focus{border-color:white}.planner-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:15px}.planner .btn{background:white;color:black;border-color:white}.planner .btn:hover{background:#ccc}.result{display:none;margin-top:18px;padding:17px;border:1px solid #444;color:#ddd;font-size:12px;line-height:1.9}.result.show{display:block;animation:up .35s ease}.footer{border-top:1px solid var(--line);padding:22px 0 35px;display:flex;justify-content:space-between;color:#888;font-size:9px;letter-spacing:1.2px}.modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;place-items:center;padding:20px;backdrop-filter:blur(8px)}.modal.open{display:grid;animation:fade .25s}.modal-box{width:min(850px,100%);background:#f4f4f1;position:relative;max-height:92vh;overflow:auto;animation:up .4s}.modal-img{height:310px;background:#ccc}.modal-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.modal-content{padding:28px 34px 34px}.modal-content h2{font:800 36px Manrope;margin:7px 0 12px}.modal-content p{color:#666;font-size:13px;line-height:1.8;max-width:700px}.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.milestones div{border-top:1px solid #bbb;padding-top:12px}.milestones b{display:block;font-size:12px;margin-bottom:5px}.milestones span{font-size:10px;color:#777;line-height:1.5}.close{position:absolute;right:15px;top:15px;width:38px;height:38px;border:0;background:#fff;color:#111;font-size:18px;cursor:pointer;z-index:2}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:850px){.wrap{padding:0 22px}.nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-photo{height:280px}.fleet{grid-template-columns:1fr}.plane-card{height:300px}.planner-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.hero h1{font-size:56px;letter-spacing:-4px}.hero h1 span{letter-spacing:-3px}.hero{padding-bottom:30px}.section-head{align-items:start;gap:15px;flex-direction:column}.section-head p{text-align:left}.planner{padding:23px}.planner-grid{grid-template-columns:1fr}.planner-bottom{align-items:flex-start;flex-direction:column}.milestones{grid-template-columns:1fr}.modal-content{padding:23px}.modal-content h2{font-size:29px}.footer{flex-direction:column;gap:9px}}
 
-<div class="modal-backdrop" id="authModal"><div class="modal">
- <div class="modal-mark">✦</div><h2 id="authTitle">Добро пожаловать в Orbit</h2><p id="authDescription">Создай аккаунт или войди, если он уже есть.</p>
- <form id="authForm"><label>Имя пользователя<input id="authUsername" minlength="3" maxlength="24" autocomplete="username" required placeholder="Например, Alex"></label>
- <label>Пароль<input id="authPassword" type="password" minlength="8" maxlength="128" autocomplete="current-password" required placeholder="Не менее 8 символов"></label>
- <button class="primary-btn" id="authSubmit" type="submit">Войти</button></form>
- <button class="secondary-btn" id="toggleAuth" type="button">Создать новый аккаунт</button><div class="error" id="authError"></div>
- <div class="security-note">Пароль хранится в виде криптографического хеша. Личные текстовые сообщения шифруются на устройствах. Общий чат и загружаемые файлы пока не имеют сквозного шифрования.</div>
-</div></div>
+.flight-page{display:none;min-height:calc(100vh - 82px);padding:55px 0 70px;animation:up .45s ease}
+.flight-page.active{display:block}.landing-hidden{display:none!important}
+.flight-page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.flight-page h1{font:800 clamp(42px,7vw,76px)/.95 Manrope;letter-spacing:-4px;margin:12px 0}
+.flight-page .lead{color:#777;font-size:13px;line-height:1.7}
+.route-banner{background:#111;color:#fff;padding:30px;margin:25px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.route-code{font:800 clamp(35px,6vw,65px) Manrope;letter-spacing:-2px}.route-city{font-size:10px;color:#aaa;letter-spacing:1.5px;margin-top:5px}.route-arrow{font-size:34px;color:#aaa}
+.flight-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}
+.detail{border:1px solid var(--line);padding:18px;background:#fff}.detail span{display:block;font-size:9px;color:#888;letter-spacing:1.4px;margin-bottom:9px}.detail b{font:700 16px Manrope}
+.steps-panel{border-top:1px solid var(--line);padding-top:24px}.steps-panel h2{font:700 24px Manrope}.steps-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step-card{padding:18px;background:#e9e9e5}.step-card b{display:block;font-size:11px;margin-bottom:7px}.step-card p{font-size:11px;line-height:1.6;color:#666;margin:0}
+@media(max-width:650px){.route-banner{padding:22px;gap:10px}.flight-details,.steps-list{grid-template-columns:1fr}.flight-page-head{align-items:flex-start;gap:15px;flex-direction:column}}
 
-<div class="modal-backdrop hidden" id="contactModal"><form class="modal" id="contactForm"><button type="button" class="close-btn" id="closeContact">×</button><div class="modal-mark">＋</div><h2>Добавить друга</h2><p>Введи точное имя пользователя Orbit.</p><label>Имя пользователя<input id="contactUsername" maxlength="24" required placeholder="Например, Alex"></label><button class="primary-btn">Добавить контакт</button><div class="error" id="contactError"></div></form></div>
+/* Flight Planner Studio */
+.flight-page{padding:18px 0 45px;min-height:calc(100vh - 82px);animation:up .4s ease}
+.flight-page.active{display:block}.studio-shell{background:#f4f4f1;color:#111;border:1px solid #c9c9c3;border-radius:2px;overflow:hidden;box-shadow:0 20px 70px #0001}
+.studio-top{height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fff;border-bottom:1px solid #d5d5cf;font-size:10px;letter-spacing:.8px}
+.studio-brand{font:800 12px Manrope;letter-spacing:1.6px;white-space:nowrap}.studio-status{display:flex;gap:15px;align-items:center;color:#777;white-space:nowrap;overflow:hidden}.studio-status b{color:#111}.cycle-tag{padding:6px 9px;border-radius:2px;background:#111;color:#fff;font-weight:700}
+.studio-body{display:grid;grid-template-columns:310px minmax(0,1fr) 285px;min-height:660px;position:relative;background:#f4f4f1}
+.studio-left,.studio-right{z-index:3;padding:14px;display:flex;flex-direction:column;gap:12px;background:#f4f4f1}
+.studio-left{border-right:1px solid #d5d5cf}.studio-right{border-left:1px solid #d5d5cf}
+.studio-card{background:#fff;border:1px solid #d5d5cf;border-radius:2px;padding:13px;color:#111}
+.studio-card h3{font:700 12px Manrope;margin:0 0 12px}.studio-card p{color:#777;font-size:10px;line-height:1.6;margin:7px 0}
+.studio-card label{display:block;color:#666;font-size:9px;margin:9px 0 5px}
+.studio-card input,.studio-card select{width:100%;padding:9px;background:#f7f7f4;color:#111;border:1px solid #c9c9c3;border-radius:2px;font-size:10px}
+.runways{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.runway{padding:9px;background:#f4f4f1;border:1px solid #c9c9c3;border-radius:2px;text-align:center;font-size:10px;cursor:pointer;color:#111}.runway.active{background:#111;border-color:#111;color:#fff}
+.speed-grid,.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.metric{background:#f1f1ed;padding:9px;border-radius:2px}.metric span{display:block;font-size:8px;color:#777;margin-bottom:5px}.metric b{font:700 13px Manrope}
+.studio-map{position:relative;min-height:660px;background:#e8e8e3;z-index:1}.studio-map #routeMap{position:absolute;inset:0;width:100%;height:100%;min-height:660px;background:#e8e8e3}
+.leaflet-container{background:#e8e8e3!important;font:10px 'DM Sans',sans-serif;filter:grayscale(1)}.leaflet-control-attribution{font-size:8px!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#111}
+.map-overlay{position:absolute;z-index:500;left:15px;top:15px;background:#fffffff0;border:1px solid #bbb;color:#111;padding:9px 12px;border-radius:2px;font-size:9px;letter-spacing:1px;pointer-events:none}
+.map-legend{position:absolute;z-index:500;bottom:15px;left:15px;background:#fffffff0;color:#333;border:1px solid #bbb;padding:9px 12px;border-radius:2px;font-size:9px;pointer-events:none}
+.route-input{font-size:10px;line-height:1.8;word-break:break-word;background:#f1f1ed;border:1px solid #c9c9c3;padding:10px;border-radius:2px;color:#111}
+.studio-btn{background:#111;color:#fff;border:1px solid #111;border-radius:0;padding:10px 12px;font-size:10px;font-weight:700;cursor:pointer}.studio-btn.secondary{background:#fff;color:#111;border-color:#111}.studio-actions{display:flex;gap:7px;flex-wrap:wrap}
+.cycle-note{font-size:9px;color:#555;line-height:1.55;border-left:2px solid #111;padding-left:9px}
+.studio-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 15px;background:#fff;border-top:1px solid #d5d5cf;color:#777;font-size:9px}
+@media(max-width:1050px){.studio-body{grid-template-columns:250px minmax(0,1fr)}.studio-right{grid-column:1/-1;border-left:0;border-top:1px solid #2d333b;display:grid;grid-template-columns:1fr 1fr}.studio-map{min-height:570px}.studio-map #routeMap{min-height:570px}}
+@media(max-width:650px){.studio-body{display:flex;flex-direction:column}.studio-map{order:-1;min-height:390px}.studio-map #routeMap{min-height:390px}.studio-left,.studio-right{border:0}.studio-right{display:flex}.studio-status{display:none}.studio-top{justify-content:center}.studio-footer{flex-direction:column;align-items:flex-start}}
 
-<div class="modal-backdrop hidden" id="settingsModal"><form class="modal settings-modal" id="settingsForm"><button type="button" class="close-btn" id="closeSettings">×</button><h2>Настройка внешнего вида</h2><p>Сделай Orbit таким, каким тебе нравится.</p>
-<label>Тема<select id="theme"><option value="dark">Тёмная — графитовая</option><option value="light">Светлая — тёплая</option><option value="christmas">Новогодняя 🎄</option><option value="aurora">Северное сияние</option><option value="ocean">Океан</option><option value="lavender">Лаванда</option><option value="rose">Розовая</option></select></label>
-<label>Главный цвет сайта<input id="accent" type="color" value="#d6a65b"></label>
-<label>Размер текста<select id="fontSize"><option value="14">Маленький</option><option value="16">Обычный</option><option value="18">Крупный</option><option value="20">Очень крупный</option></select></label>
-<label>Плотность сообщений<select id="density"><option value="comfortable">Свободная</option><option value="compact">Компактная</option></select></label>
-<label class="check-row"><input type="checkbox" id="rounded" checked> Закруглённые сообщения</label><button class="primary-btn" type="submit">Сохранить оформление</button><button class="secondary-btn" type="button" id="resetSettings">Сбросить настройки</button></form></div>
-<div class="modal-backdrop hidden" id="callModal"><div class="modal"><h2 id="callTitle">Звонок Orbit</h2><p id="callStatus">Подключение…</p><div class="call-controls"><button class="primary-btn" id="acceptCallBtn">Ответить</button><button class="secondary-btn" id="endCallBtn">Завершить звонок</button></div><audio id="remoteAudio" autoplay></audio></div></div>
-<script src="/socket.io/socket.io.js"></script><script src="app.js"></script></body></html>
+.navdata-upload{display:grid;gap:7px}.navdata-upload label{display:block;background:#f7f7f4;border:1px solid #c9c9c3;border-radius:2px;padding:8px;color:#333;font-size:9px}.navdata-upload input{display:block;width:100%;margin-top:6px;color:#333;font-size:9px}.navdata-placeholder{font-size:9px;color:#666;padding:8px}.runway{display:inline-block;background:#f4f4f1;border:1px solid #c9c9c3;color:#111;padding:6px 9px;border-radius:0;margin:3px;font-size:10px}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="logo">FD / <span>FLIGHTDECK</span></div><nav class="nav"><a href="#fleet">Aircraft</a><a href="#planner">Flight planning</a><a href="#about">About</a></nav><div class="top-right">VIRTUAL AVIATION&nbsp; / &nbsp;2026</div></header>
+<main>
+<section class="hero"><div><div class="kicker">The art of flight planning</div><h1>FLIGHT<br><span>PLANNING.</span></h1><p>Планируй виртуальные рейсы с вниманием к каждой детали. Выбирай самолёт, изучай его историю и готовь маршрут для своего авиасимулятора.</p><div class="hero-buttons"><button class="btn" onclick="document.querySelector('#planner').scrollIntoView({behavior:'smooth'})">Start planning ↗</button><button class="btn light" onclick="document.querySelector('#fleet').scrollIntoView({behavior:'smooth'})">Explore fleet</button></div></div>
+<div class="hero-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Airbus_A320-232%2C_Aegean_Airlines_JP7723331.jpg" alt="" fetchpriority="high"><div class="index">01 / AVIATION SERIES</div><div class="photo-label">AIRCRAFT · ROUTES · EXPERIENCE</div></div></section>
+<section class="section" id="fleet"><div class="section-head"><div><div class="kicker">Choose your aircraft</div><h2>The aircraft collection</h2></div><p>Нажми на фотографию самолёта, чтобы открыть его профиль и историю создания.</p></div>
+<div class="fleet">
+<article class="plane-card" onclick="openPlane('airbus')"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Airbus_A320-232%2C_Aegean_Airlines_JP7723331.jpg" alt="" loading="lazy"><div class="plane-info"><small>EUROPEAN MANUFACTURER / 01</small><h3>Airbus A320</h3><span>DISCOVER AIRCRAFT ↗</span></div><div class="card-arrow">↗</div></article>
+<article class="plane-card" onclick="openPlane('boeing')"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Golrightside737.jpg" alt="" loading="lazy"><div class="plane-info"><small>AMERICAN MANUFACTURER / 02</small><h3>Boeing 737</h3><span>DISCOVER AIRCRAFT ↗</span></div><div class="card-arrow">↗</div></article>
+</div></section>
+<section class="planner" id="planner"><div class="planner-top"><div><div class="kicker" style="color:#aaa">Build your route</div><h2>Flight planning.</h2><p>Создай черновик рейса для своего авиасимулятора.</p></div><div class="kicker" style="color:#777">FD / ROUTE BUILDER</div></div>
+<div class="planner-grid"><div class="field"><label>DEPARTURE / ICAO</label><input id="from" maxlength="4" placeholder="ICAO"></div><div class="field"><label>DESTINATION / ICAO</label><input id="to" maxlength="4" placeholder="EHAM"></div><div class="field"><label>AIRCRAFT</label><select id="aircraft"><option>Airbus A320</option><option>Airbus A321</option><option>Airbus A330</option><option>Boeing 737</option><option>Boeing 777</option><option>Boeing 787</option></select></div><div class="field"><label>CALLSIGN</label><input id="callsign" placeholder="AFL123"></div></div>
+<div class="planner-bottom"><span style="font-size:10px;color:#999">ICAO — четырёхбуквенный код аэропорта.</span><button class="btn" onclick="makePlan()">Generate flight plan ↗</button></div><div class="result" id="result"></div></section>
+</main>
+<section class="flight-page" id="flightPage">
+<div class="studio-shell">
+ <div class="studio-top">
+  <div class="studio-brand">✈ FLIGHT PLANNER STUDIO</div>
+  <div class="studio-status"><span><b id="studioFrom">----</b> → <b id="studioTo">----</b></span><span id="studioAircraft">IFR / AIRCRAFT</span><span class="cycle-tag" id="cycleTag">AIRAC NOT LOADED</span><span>В ПЛАНЕ <b>—</b></span></div>
+  <button class="studio-btn secondary" onclick="backToHome()">← Главная</button>
+ </div>
+ <div class="studio-body">
+  <aside class="studio-left">
+   <div class="studio-card">
+    <h3>ВПП / ВЫБОР ПОЛОСЫ</h3>
+    <div style="font-size:9px;color:#aab4c1;margin-bottom:8px">Аэропорт вылета · <b id="depAirport">—</b></div>
+    <div class="runways" id="depRunways"><span class="navdata-placeholder">Загрузи apt.dat — здесь появятся реальные ВПП</span></div>
+    <label>Аэропорт назначения · <b id="arrAirport">—</b></label>
+    <div class="runways" id="arrRunways"><span class="navdata-placeholder">ВПП появятся после загрузки базы аэропортов</span></div>
+    <p>ВПП будут браться из загруженного apt.dat. Никакие полосы из примера не подставляются.</p>
+   </div>
+   <div class="studio-card">
+    <h3>КАЛЬКУЛЯТОР / ПАРАМЕТРЫ</h3>
+    <label>Самолёт</label><select id="studioAircraftSelect"><option>Airbus A320-200</option><option>Airbus A321</option><option>Airbus A330</option><option>Boeing 737-800</option><option>Boeing 777-300ER</option><option>Boeing 787-9</option></select>
+    <div class="speed-grid"><div><label>Взлётная масса, кг</label><input id="takeoffMass" value="64900"></div><div><label>Пассажиры</label><input id="pax" value="125"></div><div><label>Ветер, узлы</label><input id="wind" value="12"></div><div><label>Температура °C</label><input id="temp" value="-5"></div></div>
+    <button class="studio-btn" style="width:100%;margin-top:12px" onclick="calculateStudio()">Рассчитать параметры</button>
+    <p id="calcMessage">Калькулятор показывает введённые значения и не заменяет расчёты производительности из документации самолёта.</p>
+   </div>
+  </aside>
+  <div class="studio-map">
+   <div id="routeMap"></div><div class="map-overlay" id="mapOverlay">WORLD MAP / LOAD YOUR NAVDATA</div>
+   <div class="map-legend">━ Маршрут рейса &nbsp; ● Аэропорт &nbsp; ◇ Точка маршрута</div>
+  </div>
+  <aside class="studio-right">
+   <div class="studio-card">
+    <h3>GOOGLE MAPS / КАРТА</h3>
+    <label>Google Maps API key</label>
+    <input id="googleMapsKey" type="password" placeholder="Вставь API key">
+    <button class="studio-btn" style="width:100%;margin-top:8px" onclick="connectGoogleMaps()">Подключить Google Maps</button>
+    <p id="googleMapsStatus">Для Google Maps нужен собственный ключ API. Ключ используется только в этом браузере.</p>
+   </div>
+   <div class="studio-card">
+    <h3>ЗАГРУЗКА / LOAD</h3>
+    <div class="metric-grid"><div class="metric"><span>ПАССАЖИРЫ</span><b id="paxDisplay">125</b></div><div class="metric"><span>ВЗЛЁТНАЯ МАССА</span><b id="massDisplay">64 900 кг</b></div><div class="metric"><span>ВЕТЕР</span><b id="windDisplay">12 kt</b></div><div class="metric"><span>ТЕМПЕРАТУРА</span><b id="tempDisplay">−5 °C</b></div></div>
+    <label>Топливо, кг (введи своё значение)</label><input id="fuel" type="number" value="6600" min="0">
+    <p>Не является расчётом необходимого топлива: используй данные выбранного самолёта и симулятора.</p>
+   </div>
+   <div class="studio-card">
+    <h3>МАРШРУТ / ROUTE</h3>
+    <div class="route-input" id="routeString">Маршрут появится после загрузки AIRAC и построения пути.</div>
+    <label>Тип трасс для построения</label><select id="routeLevel" style="width:100%;margin-bottom:12px"><option value="any">Auto — все доступные трассы</option><option value="1">Low airways</option><option value="2">High airways</option></select><label>Файлы навигационной базы X-Plane / AIRAC</label>
+    <div class="navdata-upload">
+      <label>apt.dat — аэропорты и ВПП<input id="aptFile" type="file" accept=".dat,.txt"></label>
+      <label>earth_fix.dat — точки маршрутов<input id="fixFile" type="file" accept=".dat,.txt"></label>
+      <label>earth_nav.dat — радионавигационные средства<input id="navFile" type="file" accept=".dat,.txt"></label>
+      <label>earth_awy.dat — воздушные трассы<input id="awyFile" type="file" accept=".dat,.txt"></label>
+    </div>
+    <button class="studio-btn" style="width:100%;margin-top:9px" onclick="showAllNavPoints()">Загрузить все точки на карту</button>
+    <div class="cycle-note" id="navStatus" style="margin-top:10px">AIRAC-файлы не встроены в сайт. Загрузи легально полученные файлы одного цикла: earth_fix.dat, earth_awy.dat, earth_nav.dat; apt.dat добавляет аэропорты и ВПП.</div>
+    <div class="route-input" id="routeString" style="margin-top:10px">Ожидание файлов навигационной базы.</div>
+    <div class="studio-actions" style="margin-top:12px"><button class="studio-btn" onclick="buildGlobalRoute()">Построить маршрут по навданным</button><button class="studio-btn secondary" onclick="exportRoute()">Экспорт TXT</button></div>
+   </div>
+  </aside>
+ </div>
+ <div class="studio-footer"><span>FLIGHTDECK / VIRTUAL FLIGHT PLANNING</span><span>GLOBAL ROUTE BUILDER · USER-LOADED NAVDATA</span></div>
+</div>
+</section>
+<footer class="footer" id="about"><span>© 2026 FLIGHTDECK — VIRTUAL AVIATION</span><span>DESIGNED FOR FLIGHT SIM ENTHUSIASTS</span></footer></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closePlane()"><div class="modal-box"><button class="close" onclick="closePlane()">×</button><div class="modal-img"><img id="modalImage" src="" alt=""></div><div class="modal-content"><div class="kicker" id="modalKicker"></div><h2 id="modalTitle"></h2><p id="modalText"></p><div class="milestones" id="milestones"></div></div></div></div>
+<script>
+const data={
+airbus:{name:'Airbus A320',kicker:'AIRBUS · A320 FAMILY',img:'https://upload.wikimedia.org/wikipedia/commons/b/bb/Airbus_A320-232%2C_Aegean_Airlines_JP7723331.jpg',text:'Airbus A320 — семейство узкофюзеляжных пассажирских самолётов европейского производителя Airbus. Программа была запущена в 1984 году, первый полёт состоялся 22 февраля 1987 года, а коммерческая эксплуатация началась в 1988 году. A320 стал одним из первых массовых авиалайнеров с цифровой системой управления fly-by-wire.',steps:[['1984','Запуск программы разработки A320'],['1987','Первый полёт прототипа'],['1988','Начало коммерческой эксплуатации']]},
+boeing:{name:'Boeing 737',kicker:'BOEING · 737 FAMILY',img:'https://upload.wikimedia.org/wikipedia/commons/5/5f/Golrightside737.jpg',text:'Boeing 737 — семейство узкофюзеляжных пассажирских самолётов американской компании Boeing. Проект был представлен в 1964 году, первый полёт состоялся 9 апреля 1967 года. Самолёт создавался для коротких и среднемагистральных маршрутов и за десятилетия получил несколько поколений модернизации.',steps:[['1964','Объявление программы Boeing 737'],['1967','Первый полёт самолёта'],['1968','Начало пассажирской эксплуатации']]}
+};
+function openPlane(id){let a=data[id];document.getElementById('modalImage').src=a.img;document.getElementById('modalImage').alt=a.name;document.getElementById('modalKicker').textContent=a.kicker;document.getElementById('modalTitle').textContent=a.name;document.getElementById('modalText').textContent=a.text;document.getElementById('milestones').innerHTML=a.steps.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closePlane(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+let routeMap=null,routeLine=null,routeMarkers=[],allNavDataLayer=null,navInfoWindow=null,navDB={airports:new Map(),fixes:new Map(),navaids:new Map(),edges:[],cycle:''};
+let googleMapsLoading=null;
+async function connectGoogleMaps(){
+ const key=document.getElementById('googleMapsKey').value.trim();
+ const status=document.getElementById('googleMapsStatus');
+ if(!key){status.textContent='Сначала вставь Google Maps API key.';return;}
+ status.textContent='Подключаю Google Maps…';
+ try{
+  if(!window.google?.maps){
+   if(!googleMapsLoading){
+    googleMapsLoading=new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     script.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&v=weekly';
+     script.async=true;script.defer=true;
+     script.onload=resolve;script.onerror=()=>reject(new Error('Не удалось загрузить Google Maps API.'));
+     document.head.appendChild(script);
+    });
+   }
+   await googleMapsLoading;
+  }
+  await initRouteMap();
+  if(navDB.fixes.size||navDB.navaids.size||navDB.airports.size)renderAllNavPoints();
+  status.textContent='Google Maps подключены. Все загруженные навигационные точки отображаются на карте.';
+ }catch(err){googleMapsLoading=null;status.textContent='Ошибка Google Maps: проверь ключ API, доступ к Maps JavaScript API и ограничения ключа.';}
+}
+async function initRouteMap(){
+ if(routeMap){google.maps.event.trigger(routeMap,'resize');return true;}
+ if(!window.google?.maps){document.getElementById('routeMap').innerHTML='<div style="padding:25px;color:#333;font-size:12px">Введи Google Maps API key в панели справа и нажми «Подключить Google Maps».</div>';return false;}
+ const {Map}=await google.maps.importLibrary('maps');
+ routeMap=new Map(document.getElementById('routeMap'),{
+  center:{lat:20,lng:0},zoom:2,mapTypeId:'roadmap',mapTypeControl:true,streetViewControl:false,
+  fullscreenControl:true,backgroundColor:'#f4f4f1',
+  styles:[
+   {elementType:'geometry',stylers:[{color:'#eeeeea'}]},
+   {elementType:'labels.text.fill',stylers:[{color:'#333333'}]},
+   {elementType:'labels.text.stroke',stylers:[{color:'#f4f4f1'}]},
+   {featureType:'administrative',elementType:'geometry.stroke',stylers:[{color:'#b8b8b2'}]},
+   {featureType:'landscape',elementType:'geometry',stylers:[{color:'#e8e8e3'}]},
+   {featureType:'poi',elementType:'geometry',stylers:[{color:'#e2e2dc'}]},
+   {featureType:'road',elementType:'geometry',stylers:[{color:'#ffffff'}]},
+   {featureType:'transit',stylers:[{visibility:'off'}]},
+   {featureType:'water',elementType:'geometry',stylers:[{color:'#d8d8d2'}]}
+  ]
+ });
+ navInfoWindow=new google.maps.InfoWindow();
+ allNavDataLayer=routeMap.data;
+ allNavDataLayer.setStyle(feature=>{
+  const kind=feature.getProperty('kind');const airport=kind==='airport',navaid=kind==='navaid';
+  return {clickable:true,icon:{path:google.maps.SymbolPath.CIRCLE,scale:airport?4:navaid?3:2,fillColor:'#111111',fillOpacity:airport?1:.78,strokeColor:'#ffffff',strokeWeight:airport?1:.4}};
+ });
+ allNavDataLayer.addListener('click',event=>{
+  const p=event.feature;
+  const title=p.getProperty('id')||p.getProperty('icao')||'Navigation point';
+  const extra=p.getProperty('region')||p.getProperty('name')||'';
+  navInfoWindow.setContent(`<div style="font:12px Arial;color:#111"><b>${String(title).replace(/[&<>]/g,'')}</b><br>${String(extra).replace(/[&<>]/g,'')}</div>`);
+  navInfoWindow.setPosition(event.latLng);navInfoWindow.open(routeMap);
+ });
+ setTimeout(()=>google.maps.event.trigger(routeMap,'resize'),200);
+ return true;
+}
+function clearRouteLayers(){
+ if(routeLine){routeLine.setMap(null);routeLine=null;}
+ routeMarkers.forEach(m=>m.setMap(null));routeMarkers=[];
+}
+function renderAllNavPoints(){
+ if(!routeMap||!allNavDataLayer)return;
+ allNavDataLayer.forEach(f=>allNavDataLayer.remove(f));
+ const features=[];
+ for(const p of navDB.fixes.values()){
+  features.push({type:'Feature',geometry:{type:'Point',coordinates:[p.lon,p.lat]},properties:{kind:'fix',id:p.id,region:p.region,scope:p.scope}});
+ }
+ for(const n of navDB.navaids.values())features.push({type:'Feature',geometry:{type:'Point',coordinates:[n.lon,n.lat]},properties:{kind:'navaid',id:n.id,region:n.airport,name:n.name,type:n.type}});
+ for(const a of navDB.airports.values()){
+  if(Number.isFinite(a.lat)&&Number.isFinite(a.lon))features.push({type:'Feature',geometry:{type:'Point',coordinates:[a.lon,a.lat]},properties:{kind:'airport',icao:a.icao,name:a.name}});
+ }
+ if(features.length)allNavDataLayer.addGeoJson({type:'FeatureCollection',features});
+ document.getElementById('mapOverlay').textContent=`WORLD NAVDATA / ${navDB.cycle} · ${features.length.toLocaleString('ru-RU')} NAV POINTS`;
+}
+
+function readTextFile(inputId){let f=document.getElementById(inputId).files[0];return f?f.text():Promise.resolve('');}
+function parseCycle(txt){let m=txt.match(/data cycle\s+(\d{4})/i);return m?m[1]:'';}
+function parseFixes(txt){
+ let map=new Map();
+ for(let line of txt.split(/\r?\n/)){
+  let q=line.trim().split(/\s+/);if(q.length<5||q[0]==='I'||q[0]==='A'||q[0]==='99')continue;
+  let lat=Number(q[0]),lon=Number(q[1]);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)continue;
+  let id=q[2],scope=q[3],region=q[4],type=q[5]||'';
+  if(!id||!region)continue;
+  let key=id+'|'+region;
+  // Keep the enroute record when a duplicate identifier also exists in a terminal area.
+  if(!map.has(key)||scope==='ENRT')map.set(key,{id,scope,region,type,lat,lon,key});
+ }
+ return map;
+}
+function parseNavs(txt){
+ let map=new Map();
+ for(let line of txt.split(/\r?\n/)){
+  let q=line.trim().split(/\s+/);if(q.length<10||q[0]==='I'||q[0]==='99')continue;
+  let type=Number(q[0]),lat=Number(q[1]),lon=Number(q[2]),id=q[7],airport=q[8],name=q.slice(9).join(' ');
+  if(!Number.isFinite(type)||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180||!id)continue;
+  let key=id+'|'+airport+'|'+type;
+  map.set(key,{id,airport,type,name,lat,lon,key,kind:'navaid'});
+ }
+ return map;
+}
+function parseAirways(txt,fixes){
+ let edges=[];for(let line of txt.split(/\r?\n/)){let q=line.trim().split(/\s+/);if(q.length<11||q[0]==='I'||q[0]==='A'||q[0]==='99')continue;
+ let a=fixes.get(q[0]+'|'+q[1]),b=fixes.get(q[3]+'|'+q[4]);if(!a||!b)continue;
+ edges.push({a:a.key,b:b.key,direction:q[6],level:q[7],min:Number(q[8])*100,max:Number(q[9])*100,name:q.slice(10).join(' ')});
+ }return edges;
+}
+function parseApt(txt){
+ let airports=new Map(),current=null;
+ for(let line of txt.split(/\r?\n/)){
+  let q=line.trim().split(/\s+/);if(!q.length||q[0].startsWith('#'))continue;
+  if(['1','16','17'].includes(q[0])){
+   let code=q[4];current=null;
+   if(code&&/^[A-Z0-9]{3,7}$/.test(code)){current={icao:code,name:q.slice(5).join(' '),lat:null,lon:null,runways:[]};airports.set(code,current);}
+   continue;
+  }
+  if(!current)continue;
+  if(q[0]==='1302'&&q[1]==='icao_code'&&/^[A-Z0-9]{4}$/.test(q[2])){
+   current.icao=q[2];if(current.icao!==[...airports.keys()].find(k=>airports.get(k)===current)){airports.delete([...airports.keys()].find(k=>airports.get(k)===current));airports.set(current.icao,current);}
+  }
+  if(q[0]==='100'&&q.length>=20){
+   let lat1=Number(q[9]),lon1=Number(q[10]),lat2=Number(q[18]),lon2=Number(q[19]);
+   if([lat1,lon1,lat2,lon2].every(Number.isFinite)&&Math.abs(lat1)<=90&&Math.abs(lat2)<=90&&Math.abs(lon1)<=180&&Math.abs(lon2)<=180){
+    if(current.lat===null){current.lat=(lat1+lat2)/2;current.lon=(lon1+lon2)/2;}
+    current.runways.push(q[8]+'/'+q[17]);
+   }
+  } else if(q[0]==='101'&&q.length>=9){
+   let lat1=Number(q[4]),lon1=Number(q[5]),lat2=Number(q[7]),lon2=Number(q[8]);
+   if([lat1,lon1,lat2,lon2].every(Number.isFinite)){if(current.lat===null){current.lat=(lat1+lat2)/2;current.lon=(lon1+lon2)/2;}current.runways.push(q[3]);}
+  } else if(q[0]==='102'&&q.length>=5){
+   let lat=Number(q[2]),lon=Number(q[3]);if(Number.isFinite(lat)&&Number.isFinite(lon)){if(current.lat===null){current.lat=lat;current.lon=lon;}current.runways.push(q[1]);}
+  }
+ }
+ return airports;
+}
+function haversine(a,b){let r=Math.PI/180,d1=(b.lat-a.lat)*r,d2=(b.lon-a.lon)*r,x=Math.sin(d1/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(d2/2)**2;return 3440.065*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function nearestFix(airport,fixes,edges){
+ let connected=new Set();edges.forEach(e=>{connected.add(e.a);connected.add(e.b);});
+ let best=null,dist=Infinity;
+ for(let key of connected){let p=fixes.get(key);if(!p||p.scope!=='ENRT')continue;let d=haversine(airport,p);if(d<dist){dist=d;best=p;}}
+ return {point:best,distance:dist};
+}
+function shortestAirwayPath(start,end,fixes,edges,level){
+ let adj=new Map();function add(a,b,e){if(!adj.has(a))adj.set(a,[]);adj.get(a).push({to:b,edge:e});}
+ edges.filter(e=>level==='any'||e.level===level).forEach(e=>{if(e.direction!=='B')add(e.a,e.b,e);if(e.direction!=='F')add(e.b,e.a,e);});
+ // Binary min-heap keeps route search practical with large global nav databases.
+ let heap=[];function push(item){heap.push(item);let i=heap.length-1;while(i>0){let p=(i-1)>>1;if(heap[p].d<=item.d)break;heap[i]=heap[p];i=p;}heap[i]=item;}
+ function pop(){if(!heap.length)return null;let root=heap[0],last=heap.pop();if(heap.length){let i=0;while(true){let l=i*2+1,r=l+1;if(l>=heap.length)break;let c=r<heap.length&&heap[r].d<heap[l].d?r:l;if(heap[c].d>=last.d)break;heap[i]=heap[c];i=c;}heap[i]=last;}return root;}
+ let dist=new Map([[start,0]]),prev=new Map();push({k:start,d:0});
+ while(heap.length){let cur=pop(),u=cur.k;if(cur.d!==(dist.get(u)??Infinity))continue;if(u===end)break;
+  for(let e of adj.get(u)||[]){let a=fixes.get(u),b=fixes.get(e.to);if(!a||!b)continue;let nd=cur.d+haversine(a,b);if(nd<(dist.get(e.to)??Infinity)){dist.set(e.to,nd);prev.set(e.to,{from:u,edge:e.edge});push({k:e.to,d:nd});}}
+ }
+ if(!dist.has(end))return null;let keys=[end],segments=[],cur=end;while(cur!==start){let p=prev.get(cur);if(!p)return null;segments.unshift({from:p.from,to:cur,airway:p.edge.name});cur=p.from;keys.unshift(cur);}
+ return {keys,distance:dist.get(end),segments};
+}
+async function loadNavData(){
+ let status=document.getElementById('navStatus');status.textContent='Читаю навигационные файлы…';
+ let [apt,fix,nav,awy]=await Promise.all([readTextFile('aptFile'),readTextFile('fixFile'),readTextFile('navFile'),readTextFile('awyFile')]);
+ if(!apt||!fix||!awy){status.textContent='Нужны все три файла: apt.dat, earth_fix.dat и earth_awy.dat. Загрузи их из одной и той же навигационной базы.';return false;}
+ let cycles=[parseCycle(fix),parseCycle(nav),parseCycle(awy)].filter(Boolean);
+ if(cycles.length>1&&new Set(cycles).size>1){status.textContent='Циклы файлов не совпадают: '+cycles.join(' / ')+'. Загрузи файлы одного AIRAC-цикла.';return false;}
+ navDB.airports=parseApt(apt);navDB.fixes=parseFixes(fix);navDB.navaids=parseNavs(nav);navDB.edges=parseAirways(awy,navDB.fixes);navDB.cycle=cycles[0]||'не указан';
+ document.getElementById('cycleTag').textContent='AIRAC '+navDB.cycle;
+ status.textContent=`База: ${navDB.airports.size.toLocaleString('ru-RU')} аэропортов, ${navDB.fixes.size.toLocaleString('ru-RU')} fixes, ${navDB.navaids.size.toLocaleString('ru-RU')} navaids, ${navDB.edges.length.toLocaleString('ru-RU')} сегментов трасс. Цикл ${navDB.cycle}.`;
+ if(!navDB.airports.size||!navDB.fixes.size||!navDB.edges.length){status.textContent+=' Ошибка распознавания: проверь, что выбраны именно X-Plane apt.dat, earth_fix.dat и earth_awy.dat версии 1100/1101.';return false;}
+ if(routeMap)renderAllNavPoints();
+ return true;
+}
+async function showAllNavPoints(){
+ const status=document.getElementById('navStatus');
+ const ok=await loadNavData();if(!ok)return;
+ if(!routeMap){status.textContent+=' Сначала подключи Google Maps API key в панели карты.';return;}
+ renderAllNavPoints();
+ const count=navDB.fixes.size+navDB.navaids.size+navDB.airports.size;
+ status.textContent+=` На карте показано объектов: ${count.toLocaleString('ru-RU')}.`;
+}
+
+async function buildGlobalRoute(){
+ let f=document.getElementById('from').value.trim().toUpperCase(),t=document.getElementById('to').value.trim().toUpperCase();
+ let status=document.getElementById('navStatus');
+ if(!routeMap){status.textContent='Сначала подключи Google Maps API key в панели карты, затем построй маршрут.';return;}if(!navDB.edges.length){let ok=await loadNavData();if(!ok)return;}
+ let dep=navDB.airports.get(f),arr=navDB.airports.get(t);
+ if(!dep||!arr){status.textContent=`Не найдены оба аэропорта. Проверь ICAO-коды ${f} и ${t} и наличие аэропортов в apt.dat.`;return;}
+ if(!Number.isFinite(dep.lat)||!Number.isFinite(arr.lat)){status.textContent='Для одного из аэропортов в apt.dat не найдены координаты ВПП.';return;}
+ let s=nearestFix(dep,navDB.fixes,navDB.edges),e=nearestFix(arr,navDB.fixes,navDB.edges);
+ if(!s.point||!e.point||s.distance>250||e.distance>250){status.textContent='Не найден подходящий enroute fix рядом с одним из аэропортов. Проверь полноту earth_fix.dat.';return;}
+ let level=document.getElementById('routeLevel')?.value||'any';
+ let path=shortestAirwayPath(s.point.key,e.point.key,navDB.fixes,navDB.edges,level);
+ if(!path){status.textContent='В загруженной базе не найден непрерывный путь по трассам между ближайшими точками. Попробуй уровень трасс Auto или проверь цикл.';return;}
+ let routePoints=[dep,...path.keys.map(k=>navDB.fixes.get(k)),arr],coords=routePoints.map(p=>[p.lat,p.lon]);
+ let routeTokens=[f,'DCT',s.point.id];path.segments.forEach(seg=>{routeTokens.push(seg.airway,navDB.fixes.get(seg.to).id);});routeTokens.push('DCT',t);
+ let airwayNames=[...new Set(path.segments.map(seg=>seg.airway))].join(' ');
+ document.getElementById('routeString').textContent=routeTokens.join(' ');
+ document.getElementById('mapOverlay').textContent=`WORLD ROUTE / AIRAC ${navDB.cycle} · ${path.keys.length} FIXES`;
+ document.getElementById('navStatus').textContent=`Маршрут найден по загруженной базе. Точки: ${path.keys.length}; сегменты трасс: ${airwayNames||'—'}; расстояние по сегментам: ${Math.round(path.distance)} nm. Это черновик — проверь ограничения высот, направление, NOTAM и процедуры SID/STAR.`;
+ await initRouteMap();
+ if(routeMap){
+  renderAllNavPoints();
+  clearRouteLayers();
+  routeLine=new google.maps.Polyline({path:coords.map(c=>({lat:c[0],lng:c[1]})),geodesic:true,strokeColor:'#111111',strokeOpacity:1,strokeWeight:3,map:routeMap});
+  const bounds=new google.maps.LatLngBounds();
+  coords.forEach(c=>bounds.extend({lat:c[0],lng:c[1]}));
+  routeMap.fitBounds(bounds,45);
+ }
+ document.getElementById('studioFrom').textContent=f;document.getElementById('studioTo').textContent=t;
+ document.getElementById('depRunways').innerHTML=(dep.runways.length?dep.runways:['ВПП не найдены']).map(x=>`<span class="runway">${x}</span>`).join('');
+ document.getElementById('arrRunways').innerHTML=(arr.runways.length?arr.runways:['ВПП не найдены']).map(x=>`<span class="runway">${x}</span>`).join('');
+}
+function makePlan(){
+ let f=document.getElementById('from').value.trim().toUpperCase(),
+ t=document.getElementById('to').value.trim().toUpperCase(),
+ a=document.getElementById('aircraft').value,
+ r=document.getElementById('result');
+ if(!/^[A-Z0-9]{4}$/.test(f)||!/^[A-Z0-9]{4}$/.test(t)){r.innerHTML='<b>Проверь ICAO-коды.</b><br>Введи четырёхсимвольные коды аэропортов вылета и назначения.';r.classList.add('show');return;}
+ if(f===t){r.innerHTML='<b>Ошибка маршрута.</b><br>Аэропорты вылета и назначения должны различаться.';r.classList.add('show');return;}
+ document.getElementById('studioFrom').textContent=f;
+ document.getElementById('studioTo').textContent=t;
+ document.getElementById('studioAircraftSelect').value=[...document.getElementById('studioAircraftSelect').options].some(o=>o.text===a)?a:document.getElementById('studioAircraftSelect').options[0].text;
+ document.getElementById('depAirport').textContent=f;
+ document.getElementById('arrAirport').textContent=t;
+ document.getElementById('routeString').textContent='Маршрут ещё не построен. Загрузи AIRAC-файлы и нажми «Построить маршрут по навданным».';
+ document.querySelector('main').classList.add('landing-hidden');
+ document.querySelector('.flight-page').classList.add('active');
+ document.querySelector('.footer').style.display='none';
+ history.pushState({page:'flight'},'','#flight-plan');
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>{if(document.getElementById('googleMapsKey').value.trim())initRouteMap();},250);
+}
+
+function backToHome(){document.querySelector('.flight-page').classList.remove('active');document.querySelector('main').classList.remove('landing-hidden');document.querySelector('.footer').style.display='';if(location.hash==='#flight-plan')history.pushState({page:'home'},'','#home');window.scrollTo({top:0,behavior:'smooth'});}
+function selectRunway(btn){btn.parentElement.querySelectorAll('.runway').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
+function calculateStudio(){
+ document.getElementById('paxDisplay').textContent=document.getElementById('pax').value;
+ document.getElementById('massDisplay').textContent=Number(document.getElementById('takeoffMass').value||0).toLocaleString('ru-RU')+' кг';
+ document.getElementById('windDisplay').textContent=document.getElementById('wind').value+' kt';
+ document.getElementById('tempDisplay').textContent=document.getElementById('temp').value+' °C';
+ document.getElementById('calcMessage').textContent='Значения перенесены в сводку. Расчёт V-speeds и допустимой массы требует точных данных конкретного борта и условий.';
+}
+function exportRoute(){
+ let txt=`FLIGHTDECK ROUTE\nAIRAC CYCLE: ${navDB.cycle||'not loaded'}\nFROM: ${document.getElementById('studioFrom').textContent}\nTO: ${document.getElementById('studioTo').textContent}\nAIRCRAFT: ${document.getElementById('studioAircraft').textContent}\nROUTE: ${document.getElementById('routeString').textContent}\nNOTE: Draft route generated from the navigation files loaded by the user. Verify procedures, altitude restrictions, NOTAM and current operational information.`;
+ let blob=new Blob([txt],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='flightdeck-route.txt';a.click();URL.revokeObjectURL(url);
+}
+
+window.addEventListener('popstate',()=>{if(location.hash!=='#flight-plan'&&document.querySelector('.flight-page').classList.contains('active'))backToHome();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlane()});
+</script></body></html>
